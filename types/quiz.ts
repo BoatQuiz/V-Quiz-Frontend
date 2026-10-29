@@ -75,6 +75,7 @@ export type AudienceMetaData = {
 export type QuizProfile = {
     Audience: string;
     Categories: string[];
+    Selection?: CategorySelection[];
 }
 
 export type CategoryLevel = "Easy" | "Medium" | "Hard";

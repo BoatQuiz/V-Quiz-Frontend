@@ -21,8 +21,12 @@ export function QuizSetup() {
         GetQuizProfile().then((p) => {
             setProfile(p);
             setSelectedAudience(p.Audience);
-            // Profilen sparar än så länge bara kategorinamn
-            setSelection(p.Categories.map((name) => ({ Name: name, Subcategories: [] })));
+            // Använd sparat träd om det finns, annars gamla kategorilistan
+            setSelection(
+                p.Selection && p.Selection.length > 0
+                    ? p.Selection
+                    : p.Categories.map((name) => ({ Name: name, Subcategories: [] }))
+            );
         });
 
         GetMetaData().then(setMetaData);
@@ -38,8 +42,8 @@ export function QuizSetup() {
 
         const payload = {
             audience: selectedAudience,
-            // Tills backend tar emot hela trädet
             categories: selection.map((c) => c.Name),
+            selection,
         };
 
         await PostUserProfile(payload);

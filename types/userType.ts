@@ -1,3 +1,5 @@
+import { CategorySelection } from "./quiz";
+
 export type SaveUserProps = {
     onClick: () => void;
     className?: string;
@@ -6,4 +8,5 @@ export type SaveUserProps = {
 export type SaveUserProfileDto = {
     audience: string;
     categories: string[];
+    selection: CategorySelection[];
 }
