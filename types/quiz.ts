@@ -39,9 +39,10 @@ export interface SubmitAnswerData {
     IsCorrect: boolean;
     CorrectIndex: number;
     CorrectAnswer: string;
-    IsLastQuestion: boolean;
+    IsLastQuestion?: boolean;
     Score: number;
     QuestionsAnswered: number;
+    Explanation?: string | null;
 }
 
 export type SubmitAnswerResponse = ApiResponse<SubmitAnswerData>;
