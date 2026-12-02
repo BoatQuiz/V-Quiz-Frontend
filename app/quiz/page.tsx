@@ -129,13 +129,15 @@ export default function QuizPage() {
 
       {!loading && !error && currentQuestion && (
         <>
+        {currentQuestion.TimeLimitMs != null && (
           <TimeBar
             key={`timer-${currentQuestion.QuestionId}`}
-            duration={currentQuestion.TimeLimitMs ?? 30000}
+            duration={currentQuestion.TimeLimitMs}
             onTimeUp={handleTimeUp}
             isRunning={correctIndex === null}
             startTime={questionStartTime}
           />
+        )}
           <QuestionCard
             key={`card-${currentQuestion.QuestionId}`}
             question={currentQuestion.QuestionText}

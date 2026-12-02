@@ -2,7 +2,8 @@ export interface ApiQuestion {
     QuestionId: string;
     QuestionText: string;
     Options: string[];
-    TimeLimitMs?: number;
+    TimeLimitMs?: number | null;
+    Audience: string | null;
 }
 
 export interface ApiSession {
