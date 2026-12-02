@@ -64,11 +64,11 @@ export default function QuizPage() {
   async function loadNextQuestion(sessionId: string) {
     const payload = { SessionId: sessionId };
 
-    if (session) {
-      if (session?.numUsedQuestions == 9) {
-        router.push("/quiz/complete");
-      }
-    }
+    // if (session) {
+    //   if (session?.numUsedQuestions == 9) {
+    //     router.push("/quiz/complete");
+    //   }
+    // }
 
     const result = await GetNextQuestion(payload);
 
@@ -111,7 +111,12 @@ export default function QuizPage() {
         setAwaitingNextQuestion(true);
       } else {
         const sessionId = session.id;
+        const last = result.Data.IsLastQuestion ?? false;
         setTimeout(() => {
+          if (last) {
+            router.push("/quiz/complete");
+            return;
+          }
           loadNextQuestion(sessionId);
         }, 2000);
       }
