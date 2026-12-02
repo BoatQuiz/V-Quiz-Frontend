@@ -18,6 +18,9 @@ export default function QuizPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [correctIndex, setCorrectIndex] = useState<number | null>(null);
+  const [explanation, setExplanation] = useState<string | null>(null);
+  const [awaitingNextQuestion, setAwaitingNextQuestion] = useState(false);
+  const [isLast, setIsLast] = useState(false);
 
   const router = useRouter();
 
@@ -100,15 +103,34 @@ export default function QuizPage() {
 
     if (typeof apiCorrectIndex === "number") {
       setCorrectIndex(apiCorrectIndex);
-      const sessionId = session.id;
-      setTimeout(() => {
-        loadNextQuestion(sessionId);
-      }, 1200);
+      setIsLast(result.Data.IsLastQuestion ?? false);
+
+      const expl = result.Data.Explanation;
+      if (expl) {
+        setExplanation(expl);
+        setAwaitingNextQuestion(true);
+      } else {
+        const sessionId = session.id;
+        setTimeout(() => {
+          loadNextQuestion(sessionId);
+        }, 2000);
+      }
     }
   }
 
   function handleTimeUp() {
     handleAnswer(-1);
+  }
+
+  function handleNext() {
+    if (!session) return;
+    setExplanation(null);
+    setAwaitingNextQuestion(false);
+    if (isLast) {
+      router.push("/quiz/complete");
+      return;
+    }
+    loadNextQuestion(session.id);
   }
 
   return (
@@ -129,13 +151,15 @@ export default function QuizPage() {
 
       {!loading && !error && currentQuestion && (
         <>
+        {currentQuestion.TimeLimitMs != null && (
           <TimeBar
             key={`timer-${currentQuestion.QuestionId}`}
-            duration={currentQuestion.TimeLimitMs ?? 30000}
+            duration={currentQuestion.TimeLimitMs}
             onTimeUp={handleTimeUp}
             isRunning={correctIndex === null}
             startTime={questionStartTime}
           />
+        )}
           <QuestionCard
             key={`card-${currentQuestion.QuestionId}`}
             question={currentQuestion.QuestionText}
@@ -143,7 +167,22 @@ export default function QuizPage() {
             correctIndex={correctIndex}
             onAnswer={handleAnswer}
           />
-        </>
+          {explanation && (
+            <div className="mt-4 p-4 bg-gray-100 rounded-md">
+              <p className="text-sm leading-relaxed">
+                {explanation}
+              </p>
+            </div>
+          )}
+
+          {awaitingNextQuestion && (
+          <button
+          onClick={handleNext}
+          className="mt-4 px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600"
+        >{isLast ? "Slutför quiz" : "Nästa fråga"}
+        </button>
+          )}
+        </>    
       )}
     </section>
   );

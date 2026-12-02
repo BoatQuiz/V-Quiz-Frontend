@@ -2,7 +2,8 @@ export interface ApiQuestion {
     QuestionId: string;
     QuestionText: string;
     Options: string[];
-    TimeLimitMs?: number;
+    TimeLimitMs?: number | null;
+    Audience: string | null;
 }
 
 export interface ApiSession {
@@ -38,9 +39,10 @@ export interface SubmitAnswerData {
     IsCorrect: boolean;
     CorrectIndex: number;
     CorrectAnswer: string;
-    IsLastQuestion: boolean;
+    IsLastQuestion?: boolean;
     Score: number;
     QuestionsAnswered: number;
+    Explanation?: string | null;
 }
 
 export type SubmitAnswerResponse = ApiResponse<SubmitAnswerData>;

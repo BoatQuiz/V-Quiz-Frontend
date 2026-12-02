@@ -32,7 +32,7 @@ export function TimeBar({ duration, onTimeUp, isRunning, startTime }: TimeBarPro
   }, [timeLeft, onTimeUp]);
 
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
+    //eslint-disable-next-line react-hooks/set-state-in-effect
     setTimeLeft(duration);
   }, [duration]);
 
