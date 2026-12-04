@@ -9,12 +9,14 @@ import { SaveUser } from "../ui/buttons/SaveUser";
 import { PostUserProfile } from "@/app/actions/PostUserProfile";
 import { useRouter } from "next/navigation";
 import { toggleCategory, toggleSubcategory, toggleTopic } from "./Selection";
+import { useQuiz } from "@/app/context/quizContext";
 
 export function QuizSetup() {
     const [profile, setProfile] = useState<QuizProfile | null>(null);
     const [metaData, setMetaData] = useState<MetaData | null>(null);
     const [selectedAudience, setSelectedAudience] = useState<string | null>(null);
     const [selection, setSelection] = useState<CategorySelection[]>([]);
+    const { resetQuiz } = useQuiz();
     const router = useRouter();
 
     useEffect(() => {
@@ -47,6 +49,7 @@ export function QuizSetup() {
         };
 
         await PostUserProfile(payload);
+        resetQuiz();
         router.push("/quiz");
     };
 

@@ -2,7 +2,7 @@
 
 import { ApiQuestion } from "@/types/quiz";
 import type { QuizContextType, QuizSession } from "@/types/context";
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useContext, useState } from "react";
 import { Logout } from "@/app/actions/LogoutAction";
 
 const QuizContext = createContext<QuizContextType | undefined>(undefined);
@@ -24,12 +24,14 @@ export function QuizProvider({
     const [userId, setUserId] = useState<string | null>(initialUserId);
     const [username, setUsername] = useState<string | null>(initialUsername);
 
-    // Synka state med nya cookie-värden när servern skickar nya props
+       // Synka state med nya cookie-värden när servern skickar nya props
     // (t.ex. efter inloggning/utloggning, tack vare revalidatePath).
-    useEffect(() => {
+    const [prevInitial, setPrevInitial] = useState({ initialUserId, initialUsername });
+    if (prevInitial.initialUserId !== initialUserId || prevInitial.initialUsername !== initialUsername) {
+        setPrevInitial({ initialUserId, initialUsername });
         setUserId(initialUserId);
         setUsername(initialUsername);
-    }, [initialUserId, initialUsername]);
+    }
 
     const logout = async () => {
         setSession(null);
@@ -37,8 +39,13 @@ export function QuizProvider({
         setQuestionStartTime(null);
         setUserId(null);
         setUsername(null);
-
         await Logout();
+    };
+
+    const resetQuiz = () => {
+        setSession(null);
+        setCurrentQuestion(null);
+        setQuestionStartTime(null);
     };
 
     return (
@@ -55,6 +62,7 @@ export function QuizProvider({
                 username,
                 setUsername,
                 logout,
+                resetQuiz,
             }}>
             {children}
         </QuizContext.Provider>
