@@ -59,7 +59,7 @@ export default function QuizPage() {
     }
 
     load();
-  }, [setSession, setCurrentQuestion, userId, session]);
+  }, [setSession, setCurrentQuestion, setQuestionStartTime, userId, session]);
 
   async function loadNextQuestion(sessionId: string) {
     const payload = { SessionId: sessionId };

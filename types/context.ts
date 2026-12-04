@@ -23,4 +23,7 @@ export type QuizContextType = {
     setUsername: (name: string | null) => void;
 
     logout: () => void;
+    resetQuiz: () => void;
 };
+
+

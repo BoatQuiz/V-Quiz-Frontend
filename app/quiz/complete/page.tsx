@@ -12,7 +12,7 @@ export default function CompletePage() {
   const { session, username } = useQuiz();
   const [summary, setSummary] = useState<Summary | null>(null);
   const handleStart = () => {
-    router.push("/quiz");
+    router.push("/");
   };
 
   useEffect(() => {
@@ -75,7 +75,7 @@ export default function CompletePage() {
     )}
 
     <PrimaryButton onClick={handleStart}>
-      Back to game
+      Back to start
     </PrimaryButton>
   </div>
 );
